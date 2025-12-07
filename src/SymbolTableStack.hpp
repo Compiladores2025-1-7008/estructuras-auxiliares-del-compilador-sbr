@@ -1,11 +1,11 @@
 #pragma once
 #include <vector>
 #include <memory>
-#include "symbol_table.hpp"
+#include "SymbolTable.hpp"
 
 class SymbolTableStack {
 private:
-    std::vector<std::unique_ptr<SymbolTable*>> stack;
+    std::vector<std::unique_ptr<SymbolTable>> stack;
 
 public:
     // Crea nuevo ámbito
