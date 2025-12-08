@@ -1,4 +1,4 @@
-#include "CodeGenerator.hpp"
+#include "../src/CodeGenerator.hpp"
 #include <gtest/gtest.h>
 
 TEST(CodeGeneratorTest, GenerateNewTemporary) {
