@@ -1,0 +1,32 @@
+name: CI - Compiladores
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout código
+      uses: actions/checkout@v4
+    
+    - name: Instala las dependencias
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential
+    
+    - name: Compila el proyecto
+      run: make all
+    
+    - name: Ejecuta los tests
+      run: make test
+    
+    - name: Muestra los resultados
+      if: always()
+      run: |
+        echo "Compilación y tests completados"
+        echo "Yo soy el Alfa y la Omega"
